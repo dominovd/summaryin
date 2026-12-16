@@ -100,8 +100,8 @@ const faq = [
           <p class="muted tl-note" data-note></p>
           <div class="tl-gap" data-gap hidden>
             <p class="tl-gap-h" data-gap-h></p>
-            <div class="tl-gap-list" data-gap-list></div>
-            <p class="muted tl-gap-note">Tick a keyword above only if you have really done it, then write again.</p>
+            <ul class="tl-gap-list" data-gap-list></ul>
+            <p class="muted tl-gap-note">This is a word match between the posting and your summary, not an ATS score. Tick a missing keyword above only if you have really done it, then write again.</p>
           </div>
           <div class="tl-acts">
             <button type="button" class="btn btn-primary btn-sm" data-copy>Copy summary</button>
@@ -171,8 +171,13 @@ const faq = [
   .tl-note { font-size: 0.86rem; margin: 0; }
   .tl-gap { border: 1px solid #f1d58a; background: #fffbea; border-radius: var(--r-md); padding: 12px 14px; display: grid; gap: 8px; }
   .tl-gap-h { margin: 0; font-weight: 650; font-size: 0.92rem; }
-  .tl-gap-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tl-gap-list :global(span) { border: 1px dashed #c9a227; border-radius: 999px; padding: 3px 10px; font-size: 0.86rem; background: #fff; }
+  .tl-gap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .tl-gap-list :global(li) { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; font-size: 0.88rem; background: #fff; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 7px 10px; }
+  .tl-gap-list :global(li::before) { grid-row: span 2; font-weight: 800; }
+  .tl-gap-list :global(li.ok::before) { content: '✓'; color: #15803d; }
+  .tl-gap-list :global(li.miss::before) { content: '✗'; color: #b42318; }
+  .tl-gap-list :global(li span) { color: var(--ink-soft); }
+  .tl-gap-list :global(mark) { background: #fff3b8; border-radius: 3px; padding: 0 2px; color: inherit; }
   .tl-gap-note { margin: 0; font-size: 0.84rem; }
   .tl-privacy { font-size: 0.86rem; margin-top: 6px; }
   .tl-saved { font-size: 0.84rem; margin: 0; }
@@ -410,27 +415,40 @@ const faq = [
       b.disabled = false;
     });
 
-    // Keywords from the posting that the summary does not mention yet.
+    // Keyword check: for every posting keyword, the sentence of the summary that covers it, or nothing.
+    // A keyword counts when the exact phrase or at least half of its longer words appear.
     function showGaps(summary: string) {
-      const all = Array.from(kwList.querySelectorAll<HTMLInputElement>('input')).map((x) => x.value);
+      const inputs = Array.from(kwList.querySelectorAll<HTMLInputElement>('input'));
       const box = $('[data-gap]');
-      if (!all.length) { box.hidden = true; return; }
-      const text = summary.toLowerCase();
-      const covered = (k: string) => {
-        const t = k.toLowerCase();
-        if (text.includes(t)) return true;
-        const words = t.split(/\s+/).filter((w) => w.length > 3);
-        const hit = words.filter((w) => text.includes(w.replace(/(es|s)$/, ''))).length;
-        return words.length > 0 && hit * 2 >= words.length;
+      if (!inputs.length) { box.hidden = true; return; }
+      const sentences = summary.split(/(?<=[.!?])\s+/);
+      const stem = (w: string) => w.toLowerCase().replace(/[^a-z0-9+#]/g, '').replace(/(es|s)$/, '');
+      const rows = inputs.map((x) => {
+        const term = x.value;
+        const words = term.toLowerCase().split(/\s+/).filter((w) => w.length > 3).map(stem);
+        let best: { sentence: string; hits: string[] } | null = null;
+        for (const sentence of sentences) {
+          const low = sentence.toLowerCase();
+          if (low.includes(term.toLowerCase())) { best = { sentence, hits: [term] }; break; }
+          const hits = words.filter((w) => w && low.includes(w));
+          if (words.length && hits.length * 2 >= words.length && (!best || hits.length > best.hits.length)) best = { sentence, hits };
+        }
+        return { term, ticked: x.checked, best };
+      });
+      const found = rows.filter((r) => r.best).length;
+      const mark = (sentence: string, hits: string[]) => {
+        let out = esc(sentence);
+        for (const h of hits) out = out.replace(new RegExp(`(${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\w*)`, 'i'), '<mark>$1</mark>');
+        return out;
       };
-      const missing = all.filter((k) => !covered(k));
       box.hidden = false;
-      $('[data-gap-h]').textContent = missing.length
-        ? `${all.length - missing.length} of ${all.length} posting keywords are in your summary. Not yet:`
-        : `All ${all.length} posting keywords are in your summary.`;
-      $('[data-gap-list]').innerHTML = missing.map((k) => `<span>${esc(k)}</span>`).join('');
-      $('[data-gap-list]').hidden = !missing.length;
-      root!.querySelector<HTMLElement>('.tl-gap-note')!.hidden = !missing.length;
+      $('[data-gap-h]').textContent = `${found} of ${rows.length} posting keywords appear in your summary`;
+      $('[data-gap-list]').innerHTML = rows
+        .sort((a, b) => Number(!!a.best) - Number(!!b.best))
+        .map((r) => r.best
+          ? `<li class="ok"><b>${esc(r.term)}</b><span>${mark(r.best.sentence, r.best.hits)}</span></li>`
+          : `<li class="miss"><b>${esc(r.term)}</b><span>${r.ticked ? 'You ticked this, but the summary does not mention it. Write again or add it by hand.' : 'Not in your summary.'}</span></li>`)
+        .join('');
     }
 
     // ---------- embed (extension side panel): collapsed sections and one action bar ----------

@@ -1,0 +1,30 @@
+{
+  "file": "src/data/professions.json",
+  "key": "phlebotomist",
+  "mode": "create",
+  "reference": "caregiver",
+  "newFields": ["objectives"],
+  "context": [{ "file": "src/data/jobDescriptions.json", "key": "phlebotomist" }],
+  "keyword": "phlebotomist resume objective",
+  "variants": ["phlebotomist resume summary", "objective for phlebotomist resume", "phlebotomy resume objective", "phlebotomist summary for resume", "career objective for phlebotomist", "entry level phlebotomist resume"],
+  "queries": [
+    "phlebotomist resume objective, 716 impressions, position 19.1 (lands on /job-description/phlebotomist/)",
+    "phlebotomist objective resume, 715, position 16.7",
+    "objective for phlebotomist resume, 699, position 17.8",
+    "resume objective for phlebotomist, 696, position 18.4",
+    "phlebotomy resume objective, 674, position 17.7",
+    "career objective for phlebotomist, 11, position 24.1",
+    "phlebotomist resume summary, 2, position 12.5",
+    "entry level phlebotomist resume, 22, position 9.7",
+    "phlebotomist resume skills, 326, position 16.9"
+  ],
+  "tasks": [
+    "Create the full profession entry for Phlebotomist with the same fields as the reference, plus a new field 'objectives'. name 'Phlebotomist', roleDefault 'Phlebotomist'. h1 must contain both intents: 'Phlebotomist Resume Objective and Summary Examples'. metaDescription up to 155 characters naming objective and summary examples. shortAnswer 40-60 words: when to use an objective (new graduate, career changer, first phlebotomy job) and when a summary (any paid draw experience), and what both must name (certification, draw volume, settings).",
+    "objectives: an array of 8 objects {\"label\": \"...\", \"text\": \"...\"}. Each 2 sentences, 25-50 words, names the target role or setting and what the person brings, ends with what they want to do for the employer. Situations: new CPT graduate after externship, medical assistant moving into phlebotomy, CNA moving into phlebotomy, EMT or military medic, career changer from retail or customer service, lab assistant moving to patient draws, mobile phlebotomist for home draws, plasma or blood donation center. Externship and clinical numbers as placeholders ([X] successful venipunctures, [X]-hour externship). Certifications as placeholders or real names in brackets: [CPT, NHA], [PBT, ASCP].",
+    "examples 6 entry / 7 mid / 7 senior, each 2-4 sentences, 30-75 words, different settings: hospital inpatient, outpatient lab, reference lab patient service center, pediatric, geriatric or long-term care rounds, mobile and home draws, plasma center, dialysis, ER, senior roles such as lead phlebotomist, trainer, PSC supervisor. Each contains at least one placeholder metric ([X] draws per day, [X%] first-stick success, [X%] specimen rejection rate). No numbers outside brackets.",
+    "Scope: phlebotomists collect, label, process and transport specimens, do capillary and venipuncture, follow order of draw, check patient ID, may run point-of-care tests and handle centrifuging. Do not claim IV starts, medication administration or diagnosis. Licenses: California and a few states license phlebotomists; say [state] license only as a placeholder.",
+    "skills 12 (venipuncture, capillary puncture, order of draw, patient identification, specimen labeling and processing, centrifuge, LIS or EHR charting with a [system] placeholder only in examples, pediatric and geriatric draws, infection control, butterfly needles, POCT, chain of custody). defaultSkills 3.",
+    "FAQ 5: 'What is a good objective for a phlebotomist resume?', 'Should a phlebotomist resume have a summary or an objective?', 'How do I write a phlebotomy resume objective with no experience?', 'What should a phlebotomist resume summary include?', 'Which certifications should I mention in a phlebotomist summary?'. Answers 2-4 sentences, certification rules differ by state.",
+    "related: 3 existing slugs (nursing, caregiver, customer-service or administrative-assistant). relatedKeywords 10 real phrases around phlebotomist resume objective, summary, career objective, entry level, no experience."
+  ]
+}

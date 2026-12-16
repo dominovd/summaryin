@@ -94,11 +94,11 @@ function lint(value, where = '') {
   return out;
 }
 
-function shapeProblems(value, reference) {
+function shapeProblems(value, reference, extra = []) {
   const out = [];
   if (!reference) return out;
   for (const k of Object.keys(reference)) if (!(k in value)) out.push(`missing field ${k}`);
-  for (const k of Object.keys(value)) if (!(k in reference)) out.push(`extra field ${k}`);
+  for (const k of Object.keys(value)) if (!(k in reference) && !extra.includes(k)) out.push(`extra field ${k}`);
   if (reference.examples && value.examples) {
     const counts = ['entry', 'mid', 'senior'].map((l) => value.examples[l]?.length ?? 0).join('/');
     if (counts !== '6/7/7') out.push(`examples ${counts}, expected 6/7/7`);
@@ -130,7 +130,7 @@ for (const name of names) {
   const { json, usage } = await ask(user);
   const value = brief.mode === 'create' ? json.value : json.set;
   const problems = !value || typeof value !== 'object' ? ['no value in answer'] : [
-    ...(brief.mode === 'create' ? shapeProblems(value, reference) : Object.keys(value).filter((k) => current && !(k in current) && !(brief.newFields || []).includes(k)).map((k) => `unexpected new field ${k}`)),
+    ...(brief.mode === 'create' ? shapeProblems(value, reference, brief.newFields || []) : Object.keys(value).filter((k) => current && !(k in current) && !(brief.newFields || []).includes(k)).map((k) => `unexpected new field ${k}`)),
     ...lint(value),
   ];
   fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ brief: name, file: brief.file, key: brief.key, mode: brief.mode, problems, value }, null, 2));

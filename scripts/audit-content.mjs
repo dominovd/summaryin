@@ -39,6 +39,25 @@ for (const [slug, profession] of Object.entries(data)) {
   for (const [opening, count] of openings) {
     if (count > 2) warnings.push(`${slug}: opening "${opening}" appears ${count} times`);
   }
+
+  // Optional objective examples (shown as their own block on the summary page).
+  if (profession.objectives) {
+    if (profession.objectives.length < 6 || profession.objectives.length > 10) errors.push(`${slug}: objectives has ${profession.objectives.length}, expected 6 to 10`);
+    const labels = new Set();
+    for (const [index, o] of profession.objectives.entries()) {
+      const where = `${slug}/objective/${index + 1}`;
+      if (!o.label || !o.text) { errors.push(`${where}: needs label and text`); continue; }
+      if (labels.has(o.label)) errors.push(`${where}: duplicate label`);
+      labels.add(o.label);
+      const words = o.text.split(/\s+/).length;
+      if (words < 20 || words > 60) errors.push(`${where}: ${words} words, expected 20 to 60`);
+      if (/\b(I|my|me)\b/.test(o.text)) errors.push(`${where}: first person`);
+      if (/[\u2014\u2013]/.test(o.text)) errors.push(`${where}: long dash`);
+      if (vaguePhrases.test(o.text)) errors.push(`${where}: vague phrase`);
+      const bare = o.text.replace(/\[[^\]]+\]/g, '').match(/\b\d+/g);
+      if (bare) errors.push(`${where}: number outside brackets (${bare.join(', ')})`);
+    }
+  }
 }
 
 if (warnings.length) {

@@ -34,6 +34,7 @@ const p = professions[job as keyof typeof professions];
 
 /** A job-description page exists for this slug: the two pages link to each other. */
 const hasJobDescription = job in jobDescriptions;
+const objectives = (p as { objectives?: { label: string; text: string }[] }).objectives;
 
 /** Acronym-safe label for mid-sentence use (CNA stays uppercase). */
 const label = /^[A-Z0-9]+$/.test(p.name) ? p.name : p.name.toLowerCase();
@@ -122,6 +123,25 @@ const nextLabel = hasJobDescription ? `${p.name} job description duties` : 'Bull
     nextHref={nextHref}
     nextLabel={nextLabel}
   />
+
+  {objectives && (
+    <section class="section section-subtle" id="objective" aria-labelledby="obj-heading">
+      <div class="container">
+        <h2 id="obj-heading" class="block-title">{p.name} resume objective examples</h2>
+        <p class="muted obj-note">An objective fits when you are new to {label} work or changing careers: two sentences on the role you want and what you bring. With paid experience, use a summary from the examples above.</p>
+        <div class="obj-grid">
+          {objectives.map((o) => (
+            <article class="card obj-card">
+              <h3>{o.label}</h3>
+              <p>{o.text.split(/(\[[^\]]+\])/g).map((x) => /^\[[^\]]+\]$/.test(x) ? <mark>{x}</mark> : x)}</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-obj-copy={o.text}>Copy</button>
+            </article>
+          ))}
+        </div>
+        <p class="obj-next"><a href="#generator">Write your own objective in the generator →</a></p>
+      </div>
+    </section>
+  )}
 
   <!-- 4. Generator, preset for this profession -->
   <section class="tool-section" id="generator">
@@ -244,4 +264,25 @@ const nextLabel = hasJobDescription ? `${p.name} job description duties` : 'Bull
   a.rel-tile:hover { text-decoration: none; border-color: var(--primary); box-shadow: var(--shadow-card); }
   .rel-soon { opacity: 0.62; font-weight: 550; }
   .tailor-cta { display: block; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-weight: 650; font-size: 0.95rem; }
+  .obj-note { max-width: 66ch; margin-top: -8px; }
+  .obj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  @media (max-width: 720px) { .obj-grid { grid-template-columns: 1fr; } }
+  .obj-card { display: flex; flex-direction: column; gap: 8px; }
+  .obj-card h3 { font-size: 0.95rem; margin: 0; }
+  .obj-card p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.55; }
+  .obj-card mark { background: #fff3b8; border-radius: 3px; padding: 0 2px; color: inherit; }
+  .obj-card .btn { align-self: flex-start; }
+  .obj-next { margin: 14px 0 0; font-weight: 650; }
 </style>
+
+<script>
+  import { track } from '@vercel/analytics';
+  document.querySelectorAll<HTMLButtonElement>('[data-obj-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.objCopy || ''); } catch { /* clipboard unavailable */ }
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+      track('copy', { tool: 'objective_example' });
+    });
+  });
+</script>
