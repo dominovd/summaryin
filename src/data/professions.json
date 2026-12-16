@@ -715,6 +715,40 @@
       "home health aide resume summary",
       "live in caregiver resume summary",
       "caregiver resume profile"
+    ],
+    "objectives": [
+      {
+        "label": "Family caregiver moving into paid work",
+        "text": "Family caregiver for [X] years, now seeking a paid in-home care position. Comfortable with bathing, dressing, meal prep, and medication reminders, and ready to support clients and families with reliable daily care."
+      },
+      {
+        "label": "CNA student looking for a first caregiver job",
+        "text": "CNA student completing [X] hours of training and looking for a first caregiver role in assisted living. Brings practice with ADLs, safe transfers, and care notes, and wants to help residents stay safe and families stay informed."
+      },
+      {
+        "label": "Retail or food service worker moving into home care",
+        "text": "Coming from [X] years in retail and food service, now seeking an entry-level home care position. Used to busy shifts, cleanliness, and customer service, and ready to help clients with daily routines and keep families updated."
+      },
+      {
+        "label": "Nursing student working part time",
+        "text": "Nursing student with [X] semesters completed, seeking part-time caregiver work in private homes. Brings basic clinical skills, vital sign checks, and patient communication, and can support clients with ADLs and medication reminders."
+      },
+      {
+        "label": "Overnight or live-in caregiver role",
+        "text": "Seeking an overnight or live-in caregiver position with [X] clients in private homes. Experienced with safety checks, repositioning, toileting support, and morning medication reminders, and can leave clear written updates for families."
+      },
+      {
+        "label": "Memory care position",
+        "text": "Seeking a memory care caregiver role supporting residents with dementia. Familiar with redirection, fall prevention, and calm routines, and ready to help residents with ADLs and keep families informed about daily changes."
+      },
+      {
+        "label": "Hospice or companion care position",
+        "text": "Seeking a hospice or companion care position in private homes. Comfortable with comfort care, repositioning, companionship, and medication reminders, and ready to support clients and families through [X]-hour shifts."
+      },
+      {
+        "label": "Career changer returning to work",
+        "text": "Returning to work after [X] years in another field and seeking a caregiver position. Completed [HHA training] and [CPR and First Aid], and ready to help clients with daily routines and give families dependable updates."
+      }
     ]
   },
   "phlebotomist": {
@@ -3166,6 +3200,40 @@
       "warehouse associate resume summary",
       "inventory specialist resume summary",
       "warehouse supervisor resume summary"
+    ],
+    "objectives": [
+      {
+        "label": "First warehouse job after high school",
+        "text": "Reliable high school graduate seeking a first warehouse role with [X] hours of availability per week. Comfortable lifting up to [X] pounds, following safety rules, and learning picking and packing on RF scanners. Ready to show up on time and meet the shift's daily targets."
+      },
+      {
+        "label": "Retail stocker moving to a distribution center",
+        "text": "Retail stocker with [X] years of receiving, rotating, and organizing stock, moving into a distribution center role. Used to pallet jacks, inventory counts, and early shifts in a fast-paced store. Looking to bring that pace and accuracy to a larger warehouse team."
+      },
+      {
+        "label": "Fast food worker moving into warehouse work",
+        "text": "Fast food worker with [X] years of high-volume order work, seeking a warehouse position. Used to standing for [X]-hour shifts, hitting speed targets, and keeping stations clean and safe. Ready to learn picking, packing, and scanning and contribute from the first week."
+      },
+      {
+        "label": "Forklift certified candidate",
+        "text": "Forklift operator with [OSHA-compliant forklift certification] and [X] years of sit-down and reach truck experience. Safe with pallet handling, dock loading, and tight aisle work in busy facilities. Available for [X]-hour shifts and ready to keep product moving without damage or injury."
+      },
+      {
+        "label": "Seasonal peak hire",
+        "text": "Seasonal warehouse worker who completed [X] peak seasons in picking and packing. Met [X] units per hour with [X%] accuracy during the busiest weeks of the year. Available for nights, weekends, and overtime to help the team get through the next peak."
+      },
+      {
+        "label": "Military veteran moving into logistics",
+        "text": "Military veteran with [X] years of supply and inventory experience, seeking a warehouse logistics role. Trained in receiving, counting, and documenting stock under strict procedures. Brings discipline and teamwork and can step into a shift and follow the process from day one."
+      },
+      {
+        "label": "Delivery driver moving into a warehouse lead track",
+        "text": "Delivery driver with [X] years of route and load experience, seeking a warehouse role with a lead track. Knows staging, loading, and checking orders against paperwork before they leave the dock. Ready to take on more responsibility and help newer associates work safely and on time."
+      },
+      {
+        "label": "Career changer applying for shipping and receiving clerk",
+        "text": "Career changer with [X] years of office and customer service work, applying for a shipping and receiving clerk role. Comfortable with paperwork, data entry, and checking details against orders. Eager to learn the WMS and keep inbound and outbound shipments accurate and on schedule."
+      }
     ]
   },
   "driver": {

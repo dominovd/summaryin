@@ -1251,7 +1251,7 @@
       },
       {
         "q": "What skills should a phlebotomist put on a resume?",
-        "a": "Venipuncture, butterfly and capillary technique, difficult and pediatric sticks, order of draw, specimen processing and centrifugation, and LIS or EHR order entry. Add patient identification, chain of custody, HIPAA and CLIA compliance, and infection control. Keep them as concrete skills, not adjectives."
+        "a": "Start with the phlebotomist skills for resume list on this page, then mirror the exact skill names the posting uses so keyword searches match. Pick the ones you can prove, and show two or three of them in your experience bullets with a number, such as [X] draws per day or [X%] first-stick success. Keep the rest in the Skills section only."
       },
       {
         "q": "How do I write a phlebotomy resume with no experience?",
@@ -1273,6 +1273,48 @@
       "phlebotomist skills for resume",
       "mobile phlebotomist resume description",
       "what to put on a phlebotomy resume"
+    ],
+    "skills": [
+      {
+        "name": "Venipuncture",
+        "line": "Performed [X] venipuncture draws per day on inpatient and outpatient units."
+      },
+      {
+        "name": "Capillary puncture",
+        "line": "Completed [X] fingerstick and heel stick collections per shift with [X%] first-stick success."
+      },
+      {
+        "name": "Butterfly and syringe draws",
+        "line": "Used butterfly sets and syringe draws on [X] patients with fragile or small veins."
+      },
+      {
+        "name": "Pediatric and geriatric draws",
+        "line": "Collected blood from pediatric and geriatric patients, adapting needle gauge and hold technique."
+      },
+      {
+        "name": "Order of draw",
+        "line": "Followed CLSI order of draw on [X] multi tube collections per shift to prevent additive carryover."
+      },
+      {
+        "name": "Specimen processing",
+        "line": "Processed and aliquoted [X] specimens per day within stability windows for courier pickup."
+      },
+      {
+        "name": "Centrifuge operation",
+        "line": "Ran centrifuges for [X] specimens per shift and logged spin times and speeds."
+      },
+      {
+        "name": "LIS and EHR charting",
+        "line": "Entered orders and collection times in [system] for [X] patients per day."
+      },
+      {
+        "name": "Patient identification",
+        "line": "Verified two patient identifiers against armbands and requisitions before [X] draws per shift."
+      },
+      {
+        "name": "Infection control",
+        "line": "Disposed of sharps and biohazard waste per OSHA standards, passing [X] safety audits."
+      }
     ]
   },
   "substitute-teacher": {
