@@ -1,0 +1,12 @@
+{
+  "file": "src/pages/chrome-extension/index.astro",
+  "mode": "edits",
+  "keyword": "resume summary chrome extension",
+  "variants": ["chrome extension", "tailor resume extension", "resume extension for chrome"],
+  "queries": ["No search data yet."],
+  "tasks": [
+    "Lead paragraph under the H1: name it once as a free resume summary Chrome extension, naturally.",
+    "Rewrite 2 FAQ questions so they carry 'Chrome extension' the way people search, for example 'Is the SummaryIn Chrome extension free?' and 'Which job sites does the Chrome extension work on?'. Keep the answers.",
+    "Rename the H2 'How it works' to 'How the resume summary Chrome extension works'. Do not change anything else."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "file": "src/pages/index.astro",
+  "mode": "edits",
+  "keyword": "resume summary generator",
+  "variants": ["professional summary generator", "summary generator for resume", "resume summary writer", "free resume summary generator"],
+  "queries": [
+    "resume summary generator, 373 impressions, position 19.9",
+    "professional summary generator, 51, position 21.3",
+    "summary generator for resume, 14, position 29.9",
+    "resume summary writer, 4, position 41",
+    "professional summary for resume generator, 3, position 27",
+    "resume professional summary generator, 2, position 17"
+  ],
+  "tasks": [
+    "Title prop of Base: start with the exact keyword, for example 'Resume Summary Generator: Free, No Sign-Up'. Keep it under 60 characters.",
+    "H1: keep the exact keyword ('Free Resume Summary Generator' is fine). In the line or lead under the H1, use the variant 'professional summary generator' once, naturally.",
+    "Rewrite 3 existing H2 or H3 headings so they carry the keyword or a variant, for example 'Resume summary examples you can copy' can stay, 'What a strong resume summary has' can become 'What the resume summary generator writes, and why'. Do not add new sections.",
+    "Rewrite 2 existing FAQ questions so they read like searches with the keyword or a variant, for example 'How does this resume summary generator work?' or 'Is this professional summary generator free?'. Keep the answers' facts; adjust their first sentence if needed.",
+    "Target 6 to 10 exact uses of 'resume summary generator' in visible copy in total, at most one per sentence, never in two neighbouring sentences. Do not pad paragraphs."
+  ]
+}

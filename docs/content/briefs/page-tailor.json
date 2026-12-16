@@ -1,0 +1,13 @@
+{
+  "file": "src/pages/tailor-resume-summary/index.astro",
+  "mode": "edits",
+  "keyword": "tailor resume to job description",
+  "variants": ["tailor your resume summary", "resume summary for a job posting", "match resume to job description", "tailor resume summary"],
+  "queries": ["No search data yet (4 impressions in 90 days)."],
+  "tasks": [
+    "Only the static copy outside the <script> block may change. Do not touch the form fields, buttons, data attributes or the script.",
+    "Lead paragraph under the H1: use 'tailor your resume to a job description' once, naturally. Keep the H1 and the Base title as they are.",
+    "Rename the H2 'Why tailoring works, and where it goes wrong' to carry the keyword, for example 'How to tailor your resume to a job description without overclaiming'.",
+    "Rewrite the FAQ question 'How do I tailor a resume summary to a job description?' only if needed to read 'How do I tailor my resume to a job description?' and keep its answer. Add nothing else."
+  ]
+}

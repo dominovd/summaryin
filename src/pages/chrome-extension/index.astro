@@ -9,11 +9,11 @@ const STORE_URL = import.meta.env.PUBLIC_CHROME_STORE_URL ?? '';
 const description = 'Select a job posting on any site and get a resume summary tailored to it in the Chrome side panel. No account, no resume upload, no access to your browsing.';
 const faq = [
   {
-    q: 'Is the SummaryIn extension free?',
+    q: 'Is the SummaryIn Chrome extension free?',
     a: 'Yes. You can create up to five tailored summaries per day without an account. The regular summary generator on the site has no limit.',
   },
   {
-    q: 'Which job sites does it work on?',
+    q: 'Which job sites does the Chrome extension work on?',
     a: 'Any site where you can select text: job boards, company careers pages, applicant tracking systems, or a posting someone emailed you. The extension does not depend on how a site is built, so it keeps working when job sites change their pages.',
   },
   {
@@ -42,7 +42,7 @@ const faq = [
       </div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Chrome extension</span></nav>
       <h1>A resume summary for the job you are reading</h1>
-      <p class="lead">Select a job posting on any site, right click, and get a summary tailored to it in the Chrome side panel.</p>
+      <p class="lead">SummaryIn is a free resume summary Chrome extension. Select a job posting on any site, right click, and get a summary tailored to it in the Chrome side panel.</p>
       <div class="ce-cta">
         {STORE_URL
           ? <a class="btn btn-primary" href={STORE_URL} rel="noopener">Add to Chrome, it's free</a>
@@ -58,7 +58,7 @@ const faq = [
 
   <section class="section section-subtle" aria-labelledby="how-h">
     <div class="container narrow">
-      <h2 id="how-h">How it works</h2>
+      <h2 id="how-h">How the resume summary Chrome extension works</h2>
       <ol class="ce-steps">
         <li>
           <h3>Select the posting and right click</h3>

@@ -11,6 +11,9 @@
  *     "keyword": "...", "variants": [...], "queries": [...], "tasks": [...] }
  * create: the model returns the whole entry, shaped like the reference entry.
  * patch:  the model returns only the fields to set on the existing entry.
+ * edits:  for page files (.astro): { "file": "src/pages/index.astro", "mode": "edits", ... }.
+ *         The model returns find/replace edits on visible copy; outputs/content-drafts/<name>.patched.astro
+ *         is the page with the accepted edits applied.
  *
  * The prompt carries docs/content/text-requirements.md and docs/content/facts.md.
  * DEEPSEEK_API_KEY comes from the environment or from .env (gitignored).
@@ -45,7 +48,7 @@ if (!names.length) { console.error('Usage: node scripts/content-drafts.mjs <brie
 
 const SYSTEM = `You write English website copy for SummaryIn, a free site with resume summary examples, job description lines and small resume writing tools.
 You get the copy requirements (in Russian), the site facts, data entries in JSON and tasks for one page.
-Return only JSON. For mode "create": {"value": <the whole new entry>}. For mode "patch": {"set": {<field>: <new value>}} with only the fields you change.
+Return only JSON. For mode "create": {"value": <the whole new entry>}. For mode "patch": {"set": {<field>: <new value>}} with only the fields you change. For mode "edits": {"edits": [{"find": "...", "replace": "...", "why": "..."}]} where "find" is an exact substring of the page source that occurs once, and "replace" keeps the code valid (same quotes and escaping). In edits mode change only visible copy: titles, headings, paragraphs, FAQ strings, list items. Never touch imports, scripts, styles, class names, ids, hrefs or data attributes. To add an item, use the item before it as "find" and return that item followed by the new one.
 
 Hard rules:
 - Same JSON shape, field names and item keys as the reference or existing entry. Valid JSON, no comments.
@@ -108,8 +111,40 @@ function shapeProblems(value, reference, extra = []) {
 }
 
 const report = [];
+const countKw = (text, kw) => (text.match(new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ -]'), 'gi')) || []).length;
 for (const name of names) {
   const brief = JSON.parse(fs.readFileSync(path.join(DOCS, 'briefs', `${name}.json`), 'utf8'));
+  if (brief.mode === 'edits') {
+    const src = fs.readFileSync(path.join(ROOT, brief.file), 'utf8');
+    const user = [
+      `# Copy requirements\n${RULES}`, `# Site facts\n${FACTS}`,
+      `# Mode: edits. Page source ${brief.file}\n\`\`\`astro\n${src}\n\`\`\``,
+      `# Keyword\nExact: ${brief.keyword}\nVariants: ${(brief.variants || []).join(', ')}`,
+      brief.queries?.length ? `# Search queries this page gets (Google Search Console, 90 days)\n${brief.queries.join('\n')}` : '',
+      `# Tasks\n${brief.tasks.map((t, i) => `${i + 1}. ${t}`).join('\n')}`,
+    ].filter(Boolean).join('\n\n');
+    console.log(`${name}: asking ${MODEL}...`);
+    const t = Date.now();
+    const { json, usage } = await ask(user);
+    let patched = src;
+    const edits = (json.edits || []).map((e) => {
+      const problems = [];
+      const n = e.find ? patched.split(e.find).length - 1 : 0;
+      if (n !== 1) problems.push(`find occurs ${n} times`);
+      problems.push(...lint(e.replace || '', 'replace'));
+      if (/class=|href=|data-|import |<script|<style/.test(e.find || '') && !/class=|href=|data-/.test(e.replace || '')) problems.push('touches markup attributes');
+      if (!problems.length) patched = patched.replace(e.find, () => e.replace);
+      return { ...e, ok: !problems.length, problems };
+    });
+    const counts = { keyword: brief.keyword, before: countKw(src, brief.keyword), after: countKw(patched, brief.keyword) };
+    fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ brief: name, file: brief.file, mode: 'edits', counts, edits }, null, 2));
+    fs.writeFileSync(path.join(OUT, `${name}.patched${path.extname(brief.file)}`), patched);
+    const bad = edits.filter((e) => !e.ok);
+    console.log(`  ${edits.length} edits, ${bad.length} rejected, '${brief.keyword}' ${counts.before} -> ${counts.after}, ${Math.round((Date.now() - t) / 1000)} s, tokens ${usage?.total_tokens ?? '?'}`);
+    report.push(`## ${name} (edits ${brief.file}) '${brief.keyword}' ${counts.before} -> ${counts.after}\n\n` + edits.map((e) =>
+      `- ${e.ok ? 'OK' : 'REJECTED: ' + e.problems.join(', ')} | ${e.why || ''}\n  - was: ${e.find}\n  - now: ${e.replace}`).join('\n') + '\n');
+    continue;
+  }
   const data = load(brief.file);
   const current = data[brief.key] ?? null;
   const reference = brief.reference ? data[brief.reference] : null;

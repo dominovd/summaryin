@@ -1,0 +1,20 @@
+{
+  "file": "src/pages/linkedin-headline-generator/index.astro",
+  "mode": "edits",
+  "keyword": "linkedin headline generator",
+  "variants": ["linkedin headline examples", "linkedin summary examples", "linkedin about section examples", "linkedin summary for freshers"],
+  "queries": [
+    "linkedin headline generator, 15 impressions, position 26.4",
+    "linkedin summary examples for freshers, 3, position 7.7",
+    "linkedin summary examples for it professionals, 3, position 7.3",
+    "linkedin summary for recent graduates examples, 3, position 6.7",
+    "linkedin summary generator for freshers, 1, position 6",
+    "summary for linkedin examples, 1, position 9"
+  ],
+  "tasks": [
+    "The 'about' array in the frontmatter has 2 About section examples. Add 5 more objects with the same shape {label, text} (paragraphs separated by \\n\\n, 3 short paragraphs, 70-120 words, first person is correct for LinkedIn About): 'Recent graduate, first job search', 'Fresher with internships', 'Career changer into a new field', 'IT support specialist', 'Retail associate aiming for store leadership'. Every number or employer is a bracket placeholder. Keep strings valid JS in single quotes: use the typographic apostrophe ’ inside them.",
+    "Rename the About section H2 so it carries a variant, for example 'LinkedIn summary examples for your About section'. Add one sentence to its intro naming who the examples cover (graduates, freshers, career changers).",
+    "Add one FAQ object about writing a LinkedIn summary as a fresher or recent graduate, 2-4 sentences. Return the faq array edit as one edit: find the last FAQ object and replace it with itself followed by the new one.",
+    "Keep the existing headline examples and the generator untouched."
+  ]
+}

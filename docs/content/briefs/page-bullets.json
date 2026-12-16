@@ -1,0 +1,20 @@
+{
+  "file": "src/pages/resume-bullet-points/index.astro",
+  "mode": "edits",
+  "keyword": "resume bullet points",
+  "variants": ["resume bullet points examples", "bullet points for resume", "resume bullet point generator", "resume bullet point examples"],
+  "queries": [
+    "resume bullet points examples, 42 impressions, position 15.3",
+    "resume bullet points, 20, position 22.8",
+    "generate bullet points for resume, 11, position 23.6",
+    "resume bullet point examples, 9, position 15.4",
+    "bullet points for resume, 5, position 23.2"
+  ],
+  "tasks": [
+    "Title prop of Base and H1: lead with the exact keyword and keep the tool, for example 'Resume Bullet Points: Examples and Generator'. Title under 60 characters.",
+    "In the lead under the H1, use 'resume bullet points' once and 'examples' once, naturally, so the first 120 words carry the keyword twice.",
+    "Rewrite 2 or 3 existing H2 or H3 headings to carry the keyword or a variant, for example 'Resume bullet points examples for your job' instead of 'Ready-made bullets for your job' (that one is a component prop: heading=\"...\").",
+    "Rewrite 1 or 2 FAQ questions so they include 'resume bullet points' the way people search. Keep the answers' facts.",
+    "Target 6 to 10 exact uses of 'resume bullet points' in visible copy, at most one per sentence."
+  ]
+}
