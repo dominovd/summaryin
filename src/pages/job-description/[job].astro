@@ -124,6 +124,31 @@ const related = p.related.map((slug: string) => ({
     </div>
   </section>
 
+  {p.certifications && (
+    <section class="section" aria-labelledby="cert-heading">
+      <div class="container">
+        <h2 id="cert-heading" class="block-title">Certifications for a {label} resume</h2>
+        <p class="muted cert-note">List only what you hold, in a Certifications section. Requirements differ by state and employer, so check the posting. Fill each bracket before you send the resume.</p>
+        <div class="table-wrap">
+          <table class="data cert-table">
+            <thead>
+              <tr><th scope="col">Certification</th><th scope="col">What it shows</th><th scope="col">How to write it</th></tr>
+            </thead>
+            <tbody>
+              {p.certifications.map((c: { name: string; what: string; howToList: string }) => (
+                <tr>
+                  <td><strong>{c.name}</strong></td>
+                  <td>{c.what}</td>
+                  <td><code class="cert-line">{c.howToList}</code> <button type="button" class="btn btn-ghost btn-sm" data-cert-copy={c.howToList}>Copy</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- 7. Related job descriptions -->
   <section class="section" aria-labelledby="rel-heading">
     <div class="container">
@@ -217,4 +242,26 @@ const related = p.related.map((slug: string) => ({
   .rel-tile { padding: 16px 18px; font-weight: 650; color: var(--ink); font-size: 0.97rem; }
   a.rel-tile:hover { text-decoration: none; border-color: var(--primary); box-shadow: var(--shadow-card); }
   .rel-soon { opacity: 0.62; font-weight: 550; }
+  .cert-note { max-width: 66ch; margin-top: -8px; }
+  .cert-line { font-family: inherit; font-size: 0.9rem; background: var(--bg-subtle); border-radius: 4px; padding: 2px 6px; }
+  .cert-table td:last-child { min-width: 240px; }
+  @media (max-width: 640px) {
+    .cert-table thead { display: none; }
+    .cert-table, .cert-table tbody, .cert-table tr, .cert-table td { display: block; width: 100%; }
+    .cert-table tr { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .cert-table td { border: 0; padding: 4px 0; }
+    .cert-table td:last-child { min-width: 0; }
+  }
 </style>
+
+<script>
+  import { track } from '@vercel/analytics';
+  document.querySelectorAll<HTMLButtonElement>('[data-cert-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.certCopy || ''); } catch { /* clipboard unavailable */ }
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+      track('copy', { tool: 'certification' });
+    });
+  });
+</script>

@@ -1594,8 +1594,8 @@
         "a": "Treat it as a real job. Use a title like Family Caregiver, list the dates, and describe the duties in the same bullet format as any position. Include hours per week, the conditions you managed, and any agency or Medicaid program that paid you. This fills an employment gap honestly."
       },
       {
-        "q": "Do caregivers need certification on a resume?",
-        "a": "It depends on the state and the employer. Home health aides working for Medicare certified agencies need 75 hours of training and a competency evaluation. Even where certification is optional, listing CPR, first aid, HIPAA training, and dementia care courses moves your resume ahead of untrained applicants."
+        "q": "What certifications should I put on a caregiver resume?",
+        "a": "List only the ones you hold, starting with CPR and First Aid, then HHA training or CNA if you have them. Requirements differ by state and employer, so check the posting. Put them in a Certifications section, add the one most relevant to the job to your summary, and use the table on this page for how to write each one."
       },
       {
         "q": "What is the difference between a caregiver and a CNA on a resume?",
@@ -1618,9 +1618,41 @@
       "home health aide resume bullet points",
       "personal care assistant resume description",
       "caregiver skills for resume",
+      "caregiver certifications for resume",
       "elderly caregiver resume duties",
-      "family caregiver resume example",
-      "what to put on a caregiver resume"
+      "family caregiver resume example"
+    ],
+    "certifications": [
+      {
+        "name": "CPR and First Aid",
+        "what": "Shows you can respond to choking, falls, or cardiac events until help arrives, and many agencies ask for a current card before assigning clients.",
+        "howToList": "CPR and First Aid, American Red Cross, expires [MM/YYYY]"
+      },
+      {
+        "name": "Home Health Aide (HHA)",
+        "what": "Shows you completed a training program and competency evaluation, which many Medicare-certified agencies ask for before home visits.",
+        "howToList": "Home Health Aide (HHA) training, [program name], [X] hours, [state] approved, [YYYY]"
+      },
+      {
+        "name": "Certified Nursing Assistant (CNA)",
+        "what": "Shows a state certification and clinical hours, which can move your resume ahead for assisted living and facility roles.",
+        "howToList": "Certified Nursing Assistant (CNA), [state] certification, [YYYY]"
+      },
+      {
+        "name": "Dementia or Alzheimer's care training",
+        "what": "Shows you know redirection, sundowning routines, and safe wandering response, which many families and memory care homes look for.",
+        "howToList": "Dementia Care Training, [provider], [X] hours, [YYYY]"
+      },
+      {
+        "name": "State caregiver or personal care aide (PCA) training",
+        "what": "Shows you met your state's training hours for personal care work. Requirements differ by state, so check your state before listing it.",
+        "howToList": "Personal Care Aide (PCA) training, [state] approved, [X] hours, [YYYY]"
+      },
+      {
+        "name": "Food handler card",
+        "what": "Shows you can prepare and store meals safely, which many agencies ask for when you cook for clients on restricted diets.",
+        "howToList": "Food Handler Card, [state or county], expires [MM/YYYY]"
+      }
     ]
   },
   "teacher": {

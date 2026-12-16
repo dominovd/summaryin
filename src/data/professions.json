@@ -476,6 +476,247 @@
       "nurse practitioner resume summary"
     ]
   },
+  "caregiver": {
+    "name": "Caregiver",
+    "roleDefault": "Caregiver",
+    "h1": "Caregiver Resume Summary Examples",
+    "metaDescription": "20 caregiver resume summary examples for in-home, assisted living, memory care, and live-in aides. Write your own with the free summary generator.",
+    "shortAnswer": "A caregiver resume summary names your care setting, the clients you supported, and the daily tasks you handled, such as ADLs, transfers, and medication reminders. Add one number, like clients per shift or years with one family. Keep it to two to four lines so an agency can match you to a caseload quickly.",
+    "skills": [
+      "Activities of daily living (ADLs)",
+      "Safe transfers and gait belt",
+      "Hoyer lift operation",
+      "Medication reminders",
+      "Meal prep for special diets",
+      "Fall prevention",
+      "Dementia and redirection",
+      "Hospice and end-of-life support",
+      "Care notes and charting",
+      "Vital sign monitoring",
+      "Appointment transport",
+      "Family communication"
+    ],
+    "defaultSkills": [
+      "Activities of daily living (ADLs)",
+      "Safe transfers and gait belt",
+      "Medication reminders"
+    ],
+    "examples": {
+      "entry": [
+        {
+          "paragraphs": [
+            "In-home caregiver for an [X]-year-old client with limited mobility, supporting [X] hours per week with bathing, dressing, and transfers using a gait belt. Prepares low sodium meals and reminds the client about [X] daily medications, logging each one in the care notebook."
+          ],
+          "label": "In-home caregiver for an older adult"
+        },
+        {
+          "paragraphs": [
+            "Family caregiver for [X] years for a parent with dementia, now returning to paid work. Managed medication reminders, meal prep, and [X] medical appointments per month, and kept a daily log of mood, appetite, and sleep for the doctor."
+          ],
+          "label": "Family caregiver returning to paid work"
+        },
+        {
+          "paragraphs": [
+            "Caregiver in an assisted living community supporting [X] residents per shift with morning ADLs, dressing, and escorting to the dining room. Holds [CPR and First Aid] certification and reports changes in skin or appetite to the charge nurse the same day."
+          ],
+          "label": "Assisted living caregiver"
+        },
+        {
+          "paragraphs": [
+            "Entry-level caregiver in a group home for [X] adults with disabilities, helping with grooming, laundry, and community outings. Uses a Hoyer lift for transfers and writes care notes after each shift so the next aide knows what changed."
+          ],
+          "label": "Group home caregiver for adults with disabilities"
+        },
+        {
+          "paragraphs": [
+            "Overnight caregiver for [X] clients in private homes, covering [X]-hour shifts with safety checks, repositioning, and toileting support. Handles morning medication reminders and leaves written updates for the family before leaving."
+          ],
+          "label": "Overnight caregiver"
+        },
+        {
+          "paragraphs": [
+            "Agency caregiver covering [X] clients across [X] homes per week, from post-surgery recovery to dementia care. Comfortable adapting to new care plans quickly and documenting visits in the agency app before the end of each shift."
+          ],
+          "label": "Agency caregiver with several clients"
+        }
+      ],
+      "mid": [
+        {
+          "paragraphs": [
+            "Live-in caregiver for a client with Parkinson's for [X] years, managing transfers with a gait belt, fall prevention, and [X] daily medication reminders. Coordinates physical therapy exercises at home and updates the family weekly."
+          ],
+          "label": "Live-in caregiver for a client with Parkinson's"
+        },
+        {
+          "paragraphs": [
+            "Memory care caregiver with [X] years supporting residents with Alzheimer's and dementia, using redirection to reduce sundowning episodes. Assists [X] residents per shift with ADLs, meal prep for textured diets, and care notes."
+          ],
+          "label": "Memory care caregiver"
+        },
+        {
+          "paragraphs": [
+            "Hospice caregiver with [X] years providing end-of-life support in private homes, including comfort care, repositioning, and companionship. Works alongside hospice nurses and keeps families updated on appetite, pain, and sleep."
+          ],
+          "label": "Hospice caregiver"
+        },
+        {
+          "paragraphs": [
+            "Caregiver studying for CNA certification while working [X] hours per week with [X] elderly clients. Handles bathing, dressing, meal prep, and medication reminders, and has completed [X] hours of state approved home health aide training."
+          ],
+          "label": "Caregiver studying for CNA certification"
+        },
+        {
+          "paragraphs": [
+            "State-certified medication aide ([state] certification) supporting [X] residents in assisted living with medication reminders and documentation. Also assists with transfers, fall prevention, and meal prep for diabetic and low sodium diets."
+          ],
+          "label": "State-certified medication aide"
+        },
+        {
+          "paragraphs": [
+            "Caregiver for [X] adults with developmental disabilities in a group home, supporting daily routines, community outings, and behavior plans. Tracks seizure activity and reports changes to the supervising nurse the same day."
+          ],
+          "label": "Caregiver for adults with developmental disabilities"
+        },
+        {
+          "paragraphs": [
+            "Private in-home caregiver for [X] clients with post-surgery recovery needs, handling transfers, post-surgery mobility support, and appointment transport. Maintains a [X%] on-time arrival record across [X] weekly visits."
+          ],
+          "label": "Private in-home caregiver"
+        }
+      ],
+      "senior": [
+        {
+          "paragraphs": [
+            "Senior caregiver with [X] years in home care, training [X] new aides on transfer safety, incontinence care, and HIPAA compliant charting. Covers call outs and shift handoffs for a team of [X] caregivers across [X] client homes."
+          ],
+          "label": "Senior caregiver who trains new aides"
+        },
+        {
+          "paragraphs": [
+            "Care coordinator for a private care agency, scheduling [X] caregivers across [X] client homes and matching aides to dementia and hospice cases. Reduced missed shifts by [X%] over [X] months through a standby list and weekly check-ins."
+          ],
+          "label": "Care coordinator scheduling caregivers"
+        },
+        {
+          "paragraphs": [
+            "Lead caregiver in memory care with [X] years of experience, mentoring [X] aides on redirection and fall prevention. Reduced client falls by [X%] over [X] months by adding night lighting and mobility checks."
+          ],
+          "label": "Lead caregiver in memory care"
+        },
+        {
+          "paragraphs": [
+            "Live-in caregiver with [X] years supporting a client with advanced dementia and hospice needs, coordinating with hospice nurses, therapists, and family. Manages medication reminders, meal prep, and [X] appointments per month."
+          ],
+          "label": "Live-in caregiver for a hospice client"
+        },
+        {
+          "paragraphs": [
+            "Senior caregiver for [X] adults with disabilities in a group home, following behavior plans set by the clinical team and training [X] new staff. Tracks seizure activity and medication reminders in the care record daily."
+          ],
+          "label": "Senior caregiver in a group home"
+        },
+        {
+          "paragraphs": [
+            "Agency caregiver with [X] years covering [X] clients per week across assisted living and private homes. Mentors new aides on care notes and family updates, and holds [CPR and First Aid] and [dementia care training] certificates."
+          ],
+          "label": "Agency caregiver and mentor"
+        },
+        {
+          "paragraphs": [
+            "Private duty caregiver with [X] years for [X] families, managing schedules, medication reminders, and appointment transport. Trains family members on safe transfers and fall prevention before discharge."
+          ],
+          "label": "Private duty caregiver for multiple families"
+        }
+      ]
+    },
+    "powerWords": [
+      {
+        "word": "Assisted",
+        "usage": "Assisted [X] clients with morning ADLs, including bathing, dressing, and oral care."
+      },
+      {
+        "word": "Transferred",
+        "usage": "Transferred a [X] pound client using a Hoyer lift with no injuries."
+      },
+      {
+        "word": "Reminded",
+        "usage": "Reminded clients about [X] daily medications on schedule and logged each dose."
+      },
+      {
+        "word": "Monitored",
+        "usage": "Monitored blood pressure, weight, and appetite for [X] clients and charted every reading."
+      },
+      {
+        "word": "Prevented falls",
+        "usage": "Prevented falls by adding night lighting and checking mobility before each transfer."
+      },
+      {
+        "word": "Coordinated",
+        "usage": "Coordinated [X] medical appointments per month and arranged transport."
+      },
+      {
+        "word": "Trained",
+        "usage": "Trained [X] new aides on transfer safety and care note documentation."
+      }
+    ],
+    "howToAdapt": [
+      {
+        "step": "Name the care setting",
+        "text": "Start with private home, assisted living, memory care, group home, or hospice, since agencies match aides to caseloads."
+      },
+      {
+        "step": "Show the client population",
+        "text": "Mention elderly, dementia, hospice, or adults with disabilities, and the mobility level you handled."
+      },
+      {
+        "step": "Add one number",
+        "text": "Use clients per shift, shift length, years with one family, or medications tracked. Placeholders like [X] keep it honest until you fill them in."
+      },
+      {
+        "step": "Keep scope accurate",
+        "text": "Write medication reminders unless you are a state-certified medication aide, and name that certification with a placeholder."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a good resume summary for a caregiver?",
+        "a": "Name your care setting and client population, then list the daily tasks you handled, such as ADLs, transfers, meal prep, and medication reminders. Add one number, like [X] clients per shift or [X] years with one family. Keep it to two to four lines."
+      },
+      {
+        "q": "How do I write a caregiver resume summary with no experience?",
+        "a": "Lead with family caregiving, volunteer work, or training hours. Describe the tasks you did, such as bathing, dressing, meal prep, and medication reminders, and add a placeholder for hours or years. Family caregiving counts as real experience when you describe it like a job."
+      },
+      {
+        "q": "Should a caregiver resume have a summary or an objective?",
+        "a": "Use a summary when you have any caregiving experience, paid or family. Use an objective when you are new and want to state the type of care setting you are targeting. The generator has an Objective tab for that case."
+      },
+      {
+        "q": "How do I list family caregiving in a caregiver resume summary?",
+        "a": "Treat it as a job: give a title like Family Caregiver, the dates, and the tasks you handled, such as transfers, medication reminders, and appointment transport. Add hours per week and any agency or Medicaid program that paid you."
+      },
+      {
+        "q": "Should I list certifications in a caregiver resume summary?",
+        "a": "Yes, if they are current and relevant, such as CPR and First Aid, HHA training, CNA, or dementia care training. Requirements vary by state, so check what the employer asks for. Put the credential next to your title or in the certifications section."
+      }
+    ],
+    "related": [
+      "nursing",
+      "customer-service",
+      "receptionist"
+    ],
+    "relatedKeywords": [
+      "caregiver resume summary",
+      "caregiver summary for resume",
+      "caregiver professional summary",
+      "summary for caregiver resume",
+      "caregiver resume summary examples",
+      "caregiver objective for resume",
+      "caregiver resume summary no experience",
+      "home health aide resume summary",
+      "live in caregiver resume summary",
+      "caregiver resume profile"
+    ]
+  },
   "project-manager": {
     "name": "Project Manager",
     "roleDefault": "Project Manager",

@@ -1,0 +1,26 @@
+{
+  "file": "src/data/jobDescriptions.json",
+  "key": "caregiver",
+  "mode": "patch",
+  "newFields": ["certifications"],
+  "keyword": "caregiver job description for resume",
+  "variants": ["caregiver duties for resume", "caregiver job description resume", "caregiver certifications for resume", "caregiver responsibilities resume", "in home caregiver job description for resume"],
+  "queries": [
+    "caregiver job description for resume, 148 impressions, position 14.1",
+    "caregiver job description resume, 139, position 15.1",
+    "caregiver duties for resume, 130, position 16.2",
+    "job description of a caregiver for resume, 126, position 18.8",
+    "elderly caregiver job description resume, 9, position 7.6",
+    "caregiver certifications and duties for cv, 7, position 15.7",
+    "in home caregiver job description for resume, 4, position 9.5",
+    "caregiver duties and responsibilities resume, 4, position 17.8",
+    "skills of a caregiver for resume, 1, position 28"
+  ],
+  "tasks": [
+    "Add a new field 'certifications': an array of 6 objects {\"name\": \"...\", \"what\": \"...\", \"howToList\": \"...\"}. Cover: CPR and First Aid, Home Health Aide (HHA), Certified Nursing Assistant (CNA), dementia or Alzheimer's care training, state caregiver or personal care aide (PCA) training, food handler card. 'what' is one sentence on what it shows an employer, softened ('many agencies ask for'). 'howToList' is one line exactly as it would appear on a resume, with placeholders, for example 'CPR and First Aid, American Red Cross, expires [MM/YYYY]'. Requirements differ by state: say so where it matters, never say a certificate is required everywhere.",
+    "Rewrite the FAQ answer to 'Do caregivers need certification on a resume?' so it points to the certifications list and says where to put certifications on a resume (a Certifications section, and the most relevant one in the summary). Keep 2-4 sentences.",
+    "Add one FAQ item: 'What certifications should I put on a caregiver resume?' with a 2-4 sentence answer. Return the whole faq array.",
+    "Return relatedKeywords as the whole array with 'caregiver certifications for resume' and 'caregiver skills for resume' added if missing.",
+    "Do not change titles, duties, powerVerbs, howToUse or related."
+  ]
+}

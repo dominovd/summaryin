@@ -1,0 +1,26 @@
+{
+  "file": "src/data/professions.json",
+  "key": "caregiver",
+  "mode": "create",
+  "reference": "nursing",
+  "context": [{ "file": "src/data/jobDescriptions.json", "key": "caregiver" }],
+  "keyword": "caregiver resume summary",
+  "variants": ["caregiver summary for resume", "caregiver professional summary", "summary for caregiver resume", "caregiver resume summary examples", "caregiver objective for resume"],
+  "queries": [
+    "caregiver summary for resume, 7 impressions, position 8.7 (lands on /job-description/caregiver/)",
+    "caregiver resume summary, 4, position 7.8",
+    "summary for caregiver resume, 4, position 11",
+    "caregiver professional summary, 3, position 13",
+    "caregiver objective for resume, 1, position 11",
+    "summary for caregiver resume examples, 1, position 20"
+  ],
+  "tasks": [
+    "Create the full profession entry for Caregiver with exactly the same fields as the reference: name 'Caregiver', roleDefault, h1 with the exact keyword (for example 'Caregiver Resume Summary Examples'), metaDescription up to 155 characters, shortAnswer 40-60 words that answers the query directly, skills 12, defaultSkills 3, examples 6 entry / 7 mid / 7 senior, powerWords 7, howToAdapt 4, faq 5, related 3, relatedKeywords 10.",
+    "Settings to cover across the 20 examples, each example a different real situation: private in-home care for an older adult, family caregiver returning to paid work, assisted living, memory care and dementia, hospice and end-of-life support, adult disability support or group home, overnight and live-in care, agency caregiver with several clients, caregiver studying for CNA, senior caregiver who trains new aides or coordinates schedules.",
+    "Scope: caregivers give medication reminders, not medication administration, unless the example is about a state-certified medication aide and says so with a placeholder for the certification. Do not describe nursing tasks (wound care, injections, IVs).",
+    "Every example: 2-4 sentences, 35-75 words, starts with the role or level, contains at least one placeholder metric ([X] clients, [X]-hour shifts, [X] years), names concrete tasks (ADLs, transfers with a gait belt or Hoyer lift, meal prep for special diets, fall prevention, care notes, family updates). Labels describe the person, for example 'Live-in caregiver for a client with Parkinson's'. No two examples share an opening phrase.",
+    "Certifications in examples only as placeholders or common real names (CPR and First Aid, HHA, CNA, dementia care training). Never claim the person holds one without a bracket such as [CPR and First Aid certified].",
+    "FAQ (5): include 'What is a good resume summary for a caregiver?', 'How do I write a caregiver resume summary with no experience?', 'Should a caregiver resume have a summary or an objective?', one about family caregiving, one about listing certifications. At least 3 questions contain the exact keyword or a variant.",
+    "related: 3 slugs from the site that exist in professions.json and fit (for example nursing, customer-service, receptionist). relatedKeywords: 10 real search phrases around caregiver resume summary, objective, profile and no experience."
+  ]
+}
