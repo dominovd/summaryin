@@ -1,0 +1,18 @@
+{
+  "file": "src/data/professions.json",
+  "key": "caregiver",
+  "mode": "patch",
+  "newFields": ["objectives"],
+  "keyword": "caregiver resume objective",
+  "variants": ["caregiver objective for resume", "objective for caregiver resume", "caregiver resume objective no experience", "home health aide resume objective"],
+  "queries": [
+    "caregiver objective for resume, 1 impression, position 11 (lands on /job-description/caregiver/)",
+    "caregiver resume no experience objective (Semrush, 20 a month)"
+  ],
+  "tasks": [
+    "Add a new field 'objectives': an array of 8 objects {\"label\": \"...\", \"text\": \"...\"}. Each text is 2 sentences, 25-50 words, implied first person (no I, my, me), names the target care setting and what the person brings, and ends with what they will do for clients and families.",
+    "Situations, one per objective: family caregiver moving into paid work, CNA student looking for a first caregiver job, retail or food service worker moving into home care, nursing student working part time, overnight or live-in caregiver role, memory care position, hospice or companion care position, career changer over 50 returning to work.",
+    "Scope: medication reminders, not administration. Certifications only as placeholders or real names in brackets: [CPR and First Aid], [HHA training], [dementia care training]. Every number is a placeholder in brackets.",
+    "Do not change any existing field."
+  ]
+}

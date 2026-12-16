@@ -74,6 +74,32 @@ const related = p.related.map((slug: string) => ({
     </div>
   </section>
 
+  {p.skills && (
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 id="skills-heading" class="block-title">{p.name} skills for resume</h2>
+        <p class="muted skills-note">Put the names in your Skills section, using the wording of the job posting. Then prove two or three of them in your experience bullets with lines like the ones below.</p>
+        <div class="skills-names">
+          {p.skills.map((k: { name: string; line: string }) => <span>{k.name}</span>)}
+          <button type="button" class="btn btn-ghost btn-sm" data-skill-copy={p.skills.map((k: { name: string }) => k.name).join(', ')}>Copy skills list</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data skills-table">
+            <thead><tr><th scope="col">Skill</th><th scope="col">Show it in a bullet</th></tr></thead>
+            <tbody>
+              {p.skills.map((k: { name: string; line: string }) => (
+                <tr>
+                  <td><strong>{k.name}</strong></td>
+                  <td>{k.line.split(/(\[[^\]]+\])/g).map((x: string) => /^\[[^\]]+\]$/.test(x) ? <mark>{x}</mark> : x)} <button type="button" class="btn btn-ghost btn-sm" data-skill-copy={k.line}>Copy</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- 4. Job titles this covers -->
   <section class="section" aria-labelledby="titles-heading">
     <div class="container">
@@ -252,16 +278,27 @@ const related = p.related.map((slug: string) => ({
     .cert-table td { border: 0; padding: 4px 0; }
     .cert-table td:last-child { min-width: 0; }
   }
+  .skills-note { max-width: 66ch; margin-top: -8px; }
+  .skills-names { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 16px; }
+  .skills-names span { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; background: #fff; }
+  .skills-table mark { background: #fff3b8; border-radius: 3px; padding: 0 2px; color: inherit; }
+  @media (max-width: 640px) {
+    .skills-table thead { display: none; }
+    .skills-table, .skills-table tbody, .skills-table tr, .skills-table td { display: block; width: 100%; }
+    .skills-table tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .skills-table td { border: 0; padding: 3px 0; }
+  }
 </style>
 
 <script>
   import { track } from '@vercel/analytics';
-  document.querySelectorAll<HTMLButtonElement>('[data-cert-copy]').forEach((b) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-cert-copy], [data-skill-copy]').forEach((b) => {
+    const label = b.textContent;
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.certCopy || ''); } catch { /* clipboard unavailable */ }
+      try { await navigator.clipboard.writeText(b.dataset.certCopy || b.dataset.skillCopy || ''); } catch { /* clipboard unavailable */ }
       b.textContent = 'Copied!';
-      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
-      track('copy', { tool: 'certification' });
+      setTimeout(() => { b.textContent = label; }, 1400);
+      track('copy', { tool: b.dataset.skillCopy ? 'skill' : 'certification' });
     });
   });
 </script>

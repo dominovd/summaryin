@@ -1,0 +1,18 @@
+{
+  "file": "src/data/professions.json",
+  "key": "warehouse",
+  "mode": "patch",
+  "newFields": ["objectives"],
+  "keyword": "warehouse resume objective",
+  "variants": ["objective for warehouse resume", "warehouse objective for resume", "objective for warehouse position", "warehouse associate resume objective"],
+  "queries": [
+    "warehouse resume objective, 4 impressions, position 43.8 (lands on /resume-summary/warehouse/)",
+    "objective for warehouse position, 2, position 48.5"
+  ],
+  "tasks": [
+    "Add a new field 'objectives': an array of 8 objects {\"label\": \"...\", \"text\": \"...\"}. Each text is 2 sentences, 25-50 words, implied first person (no I, my, me), names the target role or setting and what the person brings, and ends with what they will do for the employer.",
+    "Situations, one per objective: first warehouse job after high school, retail stocker moving into a distribution center, fast food or restaurant worker moving into warehouse work, forklift certified candidate, seasonal peak hire, military veteran moving into logistics, delivery driver moving into a warehouse lead track, career changer applying for a shipping and receiving clerk role.",
+    "Every number is a placeholder in brackets ([X] units per hour, [X]-hour shifts, [X] pounds). Certifications only as real names in brackets, for example [OSHA-compliant forklift certification]. No invented employers or results.",
+    "Do not change any existing field."
+  ]
+}

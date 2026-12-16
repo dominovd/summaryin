@@ -86,7 +86,8 @@ function lint(value, where = '') {
       if (/[А-Яа-яЁёІіЇїЄє]/.test(v)) out.push(`${p}: Cyrillic`);
       if (BUZZ.test(v)) out.push(`${p}: buzzword "${v.match(BUZZ)[0]}"`);
       const bare = v.replace(/\[[^\]]*\]/g, '').match(/\b\d[\d,.]*\+?%?/g);
-      if (bare && /examples|paragraphs|duties/.test(p)) out.push(`${p}: number outside brackets (${bare.join(', ')})`);
+      if (bare && /examples|paragraphs|duties|objectives|skills\[\d+\]\.line|certifications/.test(p)) out.push(`${p}: number outside brackets (${bare.join(', ')})`);
+      if (/^objectives/.test(p) && /\b(I|my|me)\b/.test(v)) out.push(`${p}: first person`);
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, p ? `${p}.${k}` : k);
   };

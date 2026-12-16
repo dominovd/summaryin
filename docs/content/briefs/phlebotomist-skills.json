@@ -1,0 +1,25 @@
+{
+  "file": "src/data/jobDescriptions.json",
+  "key": "phlebotomist",
+  "mode": "patch",
+  "newFields": ["skills"],
+  "keyword": "phlebotomist skills for resume",
+  "variants": ["phlebotomist resume skills", "phlebotomy skills for resume", "skills for phlebotomist resume", "phlebotomy resume skills", "phlebotomist job description for resume"],
+  "queries": [
+    "phlebotomist skills for resume, 454 impressions, position 15.8",
+    "skills for phlebotomist resume, 429, position 15.5",
+    "phlebotomist resume skills, 326, position 16.9",
+    "phlebotomy skills for resume, 112, position 15.9",
+    "phlebotomy resume skills, 72, position 16.2",
+    "skills for phlebotomy resume, 60, position 15.5",
+    "phlebotomy skills resume, 50, position 12.8",
+    "phlebotomy resume keywords, 28, position 19.1",
+    "skills to put on resume for phlebotomist entry level, 1, position 1"
+  ],
+  "tasks": [
+    "Add a new field 'skills': an array of 10 objects {\"name\": \"...\", \"line\": \"...\"}. name is the skill as it appears in a Skills section, 1 to 4 words (Venipuncture, Capillary puncture, Order of draw, Patient identification, Specimen processing, Centrifuge operation, LIS and EHR charting, Pediatric and geriatric draws, Infection control, Point-of-care testing). line is one sentence of 10 to 20 words showing that skill as proof for the experience section, with a placeholder metric where it fits ([X] draws per day, [X%] first-stick success, [system]). No numbers outside brackets.",
+    "Order the skills the way phlebotomy postings usually list them: technical collection skills first, then specimen handling and systems, then patient care and safety.",
+    "Rewrite the FAQ answer to 'What skills should a phlebotomist put on a resume?' so it points to the skills list on this page, says to mirror the skill names used in the posting, and to prove two or three of them in the experience bullets. 2-4 sentences. Return the whole faq array with only that answer changed.",
+    "Do not change titles, duties, powerVerbs, howToUse, related, relatedKeywords, h1 or shortAnswer."
+  ]
+}

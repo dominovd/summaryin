@@ -77,6 +77,27 @@ for (const [slug, p] of Object.entries(data)) {
   for (const r of p.related) {
     if (!(r in data)) errors.push(`${slug}: related "${r}" is not in the dataset`);
   }
+
+  // Optional blocks: skills (name + proof line) and certifications.
+  if (p.skills) {
+    if (p.skills.length < 8 || p.skills.length > 12) errors.push(`${slug}: skills has ${p.skills.length}, expected 8 to 12`);
+    for (const [i, k] of p.skills.entries()) {
+      const where = `${slug}/skill/${i + 1}`;
+      if (!k.name || !k.line) { errors.push(`${where}: needs name and line`); continue; }
+      if (k.name.split(/\s+/).length > 5) errors.push(`${where}: name longer than 5 words`);
+      const w = k.line.split(/\s+/).length;
+      if (w < 8 || w > 24) warnings.push(`${where}: line is ${w} words`);
+      if (/[Ѐ-ӿ]|—|–/.test(k.name + k.line)) errors.push(`${where}: contains Cyrillic or a long dash`);
+      if (k.line.replace(/\[[^\]]+\]/g, '').match(/\b\d+/)) errors.push(`${where}: number outside brackets`);
+    }
+  }
+  if (p.certifications) {
+    if (p.certifications.length < 3 || p.certifications.length > 8) errors.push(`${slug}: certifications has ${p.certifications.length}, expected 3 to 8`);
+    for (const [i, c] of p.certifications.entries()) {
+      if (!c.name || !c.what || !c.howToList) errors.push(`${slug}/certification/${i + 1}: needs name, what and howToList`);
+      if (/[Ѐ-ӿ]|—|–/.test(`${c.name}${c.what}${c.howToList}`)) errors.push(`${slug}/certification/${i + 1}: contains Cyrillic or a long dash`);
+    }
+  }
 }
 
 console.log(`Checked ${Object.keys(data).length} job descriptions.`);
